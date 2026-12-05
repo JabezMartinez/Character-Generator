@@ -1,0 +1,39 @@
+:root{--bg:#e8edf1;--panel:#ffffff;--ink:#1b2430;--mute:#5b6878;--line:#d3dbe3;--accent:#2f5d8a;--accent-ink:#ffffff;--plum:#7a3b69;--chip:#e3ecf5;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10151c;--panel:#19212b;--ink:#e6ecf2;--mute:#9aa8b8;--line:#2c3744;--accent:#7fb0e0;--accent-ink:#0f1620;--plum:#d193c1;--chip:#243344;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#10151c;--panel:#19212b;--ink:#e6ecf2;--mute:#9aa8b8;--line:#2c3744;--accent:#7fb0e0;--accent-ink:#0f1620;--plum:#d193c1;--chip:#243344;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Alegreya Sans",system-ui,sans-serif}
+.wrap{max-width:1040px;margin:0 auto;padding:28px 18px 48px}
+h1{font:700 clamp(28px,5vw,40px)/1.1 Alegreya,Georgia,serif;margin:0 0 4px}
+.sub{color:var(--mute);margin:0 0 22px}
+.grid{display:grid;grid-template-columns:300px 1fr;gap:20px;align-items:start}
+@media (max-width:760px){.grid{grid-template-columns:1fr}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px}
+.panel h2{font:700 20px Alegreya,Georgia,serif;margin:0 0 4px}
+.hint{color:var(--mute);font-size:15px;margin:0 0 14px}
+label{display:block;font-weight:500;margin:12px 0 4px}
+input,select{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font:inherit}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+button{font:500 16px "Alegreya Sans",sans-serif;padding:10px 14px;border-radius:6px;border:1px solid var(--accent);cursor:pointer;background:transparent;color:var(--accent)}
+button.main{background:var(--accent);color:var(--accent-ink);flex:1 1 100%;font-size:18px;padding:12px}
+button:hover{filter:brightness(1.08)}
+.count{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);color:var(--mute);font-size:15px}
+.count b{color:var(--plum);font-size:19px}
+.sheet{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.head{padding:24px 22px 18px;border-bottom:4px solid var(--plum)}
+.name{font:700 clamp(32px,6vw,52px)/1.05 Alegreya,Georgia,serif;margin:0;word-break:break-word}
+.tagline{color:var(--plum);font-weight:700;margin:6px 0 0;font-size:18px}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{background:var(--chip);border-radius:99px;padding:3px 12px;font-size:15px}
+.sec{padding:16px 22px;border-bottom:1px solid var(--line)}
+.sec:last-child{border-bottom:0}
+.sec h3{font:700 19px Alegreya,Georgia,serif;margin:0 0 4px;color:var(--accent)}
+.sec p{margin:0;font:400 18px/1.65 Alegreya,Georgia,serif;max-width:68ch}
+.two{display:grid;grid-template-columns:1fr 1fr}
+.two .sec{border-bottom:1px solid var(--line)}
+.two .sec:first-child{border-right:1px solid var(--line)}
+@media (max-width:560px){.two{grid-template-columns:1fr}.two .sec:first-child{border-right:0}}
+.toast{height:20px;color:var(--mute);font-size:14px;margin-top:8px}
+@media (prefers-reduced-motion:no-preference){.sheet.fresh{animation:pop .25s ease-out}@keyframes pop{from{opacity:.4;transform:translateY(4px)}to{opacity:1;transform:none}}}

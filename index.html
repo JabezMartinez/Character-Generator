@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Character Generator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,700;1,400&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="wrap">
+  <h1>Character Generator</h1>
+  <p class="sub">Roll a full character, or fill in what you know and let the rest be random.</p>
+  <div class="grid">
+    <div class="panel">
+      <h2>Your input</h2>
+      <p class="hint">Leave any field empty to randomize it.</p>
+      <label for="name">Name</label><input id="name" placeholder="e.g. Mira Voss" maxlength="40">
+      <label for="gender">Gender</label>
+      <select id="gender"><option value="">Random</option><option value="m">Male</option><option value="f">Female</option><option value="n">Non-binary</option></select>
+      <label for="age">Age</label><input id="age" type="number" min="1" max="120" placeholder="Random (18–80)">
+      <label for="genre">Setting</label>
+      <select id="genre"><option value="">Random</option><option value="fantasy">Fantasy</option><option value="scifi">Sci-fi</option><option value="modern">Modern</option><option value="ancient">Ancient world</option><option value="medieval">Medieval</option><option value="renaissance">Renaissance</option><option value="c18">18th century</option><option value="c19">19th century</option></select>
+      <label for="tone">Story style</label>
+      <select id="tone"><option value="">Random</option><option value="epic">Epic</option><option value="drama">Drama</option><option value="action">Action</option><option value="historical">Historical</option></select>
+      <label for="role">Role or job</label><input id="role" placeholder="e.g. lighthouse keeper" maxlength="40">
+      <label for="kw">Story keyword</label><input id="kw" placeholder="e.g. a missing violin" maxlength="60">
+      <label for="marital">Marital status</label>
+      <select id="marital"><option value="">Random</option><option value="Single">Single</option><option value="In a relationship">In a relationship</option><option value="Engaged">Engaged</option><option value="Married">Married</option><option value="Separated">Separated</option><option value="Divorced">Divorced</option><option value="Widowed">Widowed</option></select>
+      <label for="sons">Sons</label><input id="sons" type="number" min="0" max="9" placeholder="Random">
+      <label for="daughters">Daughters</label><input id="daughters" type="number" min="0" max="9" placeholder="Random">
+      <p class="hint" style="margin:6px 0 0">Leave sons and daughters empty to randomize children.</p>
+      <div class="btns">
+        <button class="main" id="go">Generate character</button>
+        <button id="surprise">Surprise me</button>
+        <button id="copy">Copy text</button>
+      </div>
+      <div class="toast" id="toast" role="status"></div>
+      <div class="count">With your current input there are <b id="total">0</b> possible characters.</div>
+    </div>
+    <div class="sheet" id="sheet" aria-live="polite"></div>
+  </div>
+</div>
+<script src="script.js" defer></script>
+</body>
+</html>
